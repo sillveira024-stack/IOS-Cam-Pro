@@ -75,6 +75,17 @@ jobs:
               '    }' \
               '}'
             cat "$PROJECT_DIR/settings.gradle"
+
+          # Ativa AndroidX exigido pelas dependências CameraX/AppCompat.
+          if [ -f "$PROJECT_DIR/gradle.properties" ]; then
+            if grep -q '^android.useAndroidX=' "$PROJECT_DIR/gradle.properties"; then
+              sed -i 's/^android.useAndroidX=.*/android.useAndroidX=true/' "$PROJECT_DIR/gradle.properties"
+            else
+              printf '\nandroid.useAndroidX=true\n' >> "$PROJECT_DIR/gradle.properties"
+            fi
+          else
+            printf 'android.useAndroidX=true\n' > "$PROJECT_DIR/gradle.properties"
+          fi
           } > "$SETTINGS_TMP"
           mv "$SETTINGS_TMP" "$PROJECT_DIR/settings.gradle"
           cat "$PROJECT_DIR/settings.gradle"
