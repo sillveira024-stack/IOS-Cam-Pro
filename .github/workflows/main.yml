@@ -57,21 +57,7 @@ jobs:
           echo "Projeto Android encontrado em: $PROJECT_DIR"
           test -f "$PROJECT_DIR/app/build.gradle"
 
-          # Configure os repositórios Gradle sem heredoc (evita erro de sintaxe YAML).
-          printf '%s\n' \
-            'pluginManagement {' \
-            '    repositories {' \
-            '        google()' \
-            '        mavenCentral()' \
-            '        gradlePluginPortal()' \
-            '    }' \
-            '}' \
-            'dependencyResolutionManagement {' \
-            '    repositories {' \
-            '        google()' \
-            '        mavenCentral()' \
-            '    }' \
-            '}' > "$PROJECT_DIR/settings.gradle"
+          # Mantém o settings.gradle original do ZIP para preservar include(':app').
           cat "$PROJECT_DIR/settings.gradle"
 
       - name: Build Debug APK
