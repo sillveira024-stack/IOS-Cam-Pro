@@ -67,6 +67,12 @@ jobs:
               '        mavenCentral()' \
               '        gradlePluginPortal()' \
               '    }' \
+              '}' \
+              'dependencyResolutionManagement {' \
+              '    repositories {' \
+              '        google()' \
+              '        mavenCentral()' \
+              '    }' \
               '}'
             cat "$PROJECT_DIR/settings.gradle"
           } > "$SETTINGS_TMP"
