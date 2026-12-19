@@ -57,7 +57,20 @@ jobs:
           echo "Projeto Android encontrado em: $PROJECT_DIR"
           test -f "$PROJECT_DIR/app/build.gradle"
 
-          # Mantém o settings.gradle original do ZIP para preservar include(':app').
+          # Acrescenta Google Maven ao pluginManagement sem perder include(':app') e demais ajustes.
+          SETTINGS_TMP="$PROJECT_DIR/settings.gradle.tmp"
+          {
+            printf '%s\n' \
+              'pluginManagement {' \
+              '    repositories {' \
+              '        google()' \
+              '        mavenCentral()' \
+              '        gradlePluginPortal()' \
+              '    }' \
+              '}'
+            cat "$PROJECT_DIR/settings.gradle"
+          } > "$SETTINGS_TMP"
+          mv "$SETTINGS_TMP" "$PROJECT_DIR/settings.gradle"
           cat "$PROJECT_DIR/settings.gradle"
 
       - name: Build Debug APK
