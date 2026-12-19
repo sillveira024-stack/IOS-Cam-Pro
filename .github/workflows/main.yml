@@ -71,6 +71,7 @@ jobs:
               'dependencyResolutionManagement {' \
               '    repositories {' \
               '        google()' \
+              '        maven { url "https://maven.aliyun.com/repository/central" }' \
               '        mavenCentral()' \
               '    }' \
               '}'
