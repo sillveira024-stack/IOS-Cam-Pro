@@ -57,23 +57,21 @@ jobs:
           echo "Projeto Android encontrado em: $PROJECT_DIR"
           test -f "$PROJECT_DIR/app/build.gradle"
 
-          # O projeto não declara os repositórios de plugins no settings.gradle.
-          # Inclui Google Maven para resolver com.android.application.
-          cat > "$PROJECT_DIR/settings.gradle" <<'GRADLE'
-pluginManagement {
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
-GRADLE
+          # Configure os repositórios Gradle sem heredoc (evita erro de sintaxe YAML).
+          printf '%s\n' \
+            'pluginManagement {' \
+            '    repositories {' \
+            '        google()' \
+            '        mavenCentral()' \
+            '        gradlePluginPortal()' \
+            '    }' \
+            '}' \
+            'dependencyResolutionManagement {' \
+            '    repositories {' \
+            '        google()' \
+            '        mavenCentral()' \
+            '    }' \
+            '}' > "$PROJECT_DIR/settings.gradle"
           cat "$PROJECT_DIR/settings.gradle"
 
       - name: Build Debug APK
